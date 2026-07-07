@@ -1,13 +1,19 @@
 import { User } from "firebase/auth";
 import { create } from "zustand";
 
+import { Employee } from "@/types/employee.types";
+
 interface AuthState {
+  // Firebase Authentication User
   user: User | null;
-  role: string | null;
+
+  // Firestore User Document
+  currentUser: Employee | null;
+
   loading: boolean;
 
   setUser: (user: User | null) => void;
-  setRole: (role: string | null) => void;
+  setCurrentUser: (user: Employee | null) => void;
   setLoading: (loading: boolean) => void;
 
   clearAuth: () => void;
@@ -15,19 +21,19 @@ interface AuthState {
 
 export const useAuthStore = create<AuthState>((set) => ({
   user: null,
-  role: null,
+  currentUser: null,
   loading: true,
 
   setUser: (user) => set({ user }),
 
-  setRole: (role) => set({ role }),
+  setCurrentUser: (currentUser) => set({ currentUser }),
 
   setLoading: (loading) => set({ loading }),
 
   clearAuth: () =>
     set({
       user: null,
-      role: null,
+      currentUser: null,
       loading: false,
     }),
 }));

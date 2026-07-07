@@ -49,6 +49,7 @@ export default function EditProjectDetailsModal({
       progress: project.progress,
       dueDate: project.dueDate,
       projectManager: project.projectManager,
+      projectManagerName: project.projectManagerName,
       teamLeaders: project.teamLeaders,
     });
   }, [open, project, setForm]);

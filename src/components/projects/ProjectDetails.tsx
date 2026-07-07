@@ -21,8 +21,7 @@ import { progressBarColor } from "@/utils/project.utils";
 import { useProjectPermissions } from "@/hooks/projects/useProjectPermissions";
 
 export default function ProjectDetails({ project }: ProjectDetailsProps) {
-  const { projectRole, canEditProject, canManageMembers, canDeleteProject } =
-    useProjectPermissions(project);
+  const { canEditProject, canManageMembers } = useProjectPermissions(project);
   const router = useRouter();
 
   const { getEmployeesByIds, getEmployee } = useProjectEmployees();
@@ -124,11 +123,11 @@ export default function ProjectDetails({ project }: ProjectDetailsProps) {
               return manager ? (
                 <div className="flex items-center gap-3 rounded-lg border border-border p-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 font-semibold text-primary">
-                    {manager.avatar || manager.name.charAt(0).toUpperCase()}
+                    {manager.avatar}
                   </div>
 
                   <div>
-                    <p className="font-medium">{manager.name}</p>
+                    <p className="font-medium">{project.projectManagerName}</p>
                     <p className="text-sm text-muted-foreground">
                       {manager.email}
                     </p>

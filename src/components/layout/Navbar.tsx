@@ -14,11 +14,12 @@ import { useAuthStore } from "@/lib/store/auth.store";
 
 export default function Navbar() {
   const clearAuth = useAuthStore.getState().clearAuth;
-  const { user, role, loading } = useAuthStore();
+  const currentUser = useAuthStore((state) => state.currentUser);
+    const loading = useAuthStore((state) => state.loading);
+
   const [profileOpen, setProfileOpen] = useState(false);
   const unreadNotifications = 5;
 
-  const isAdmin = role === "admin";
 
   if (loading) {
     return null; // or skeleton UI
@@ -97,9 +98,9 @@ export default function Navbar() {
         {/* RIGHT SIDE */}
         <div className="flex items-center gap-2">
           {/* ROLE */}
-          {role && (
+          {currentUser?.role && (
             <div className="flex px-3 py-1 rounded-3xl items-center justify-center bg-primary text-primary-foreground text-sm font-semibold">
-              {capitalize(role)}
+              {capitalize(currentUser.role)}
             </div>
           )}
           {/* THEME BUTTON */}
@@ -129,11 +130,11 @@ export default function Navbar() {
               className="flex items-center gap-2 px-2 py-1 bg-accent rounded-3xl"
             >
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground text-sm font-semibold">
-                {getInitials(user?.email)}
+                {getInitials(currentUser?.email)}
               </div>
 
               <span className="hidden md:block text-sm">
-                {capitalize(role)}
+                {capitalize(currentUser?.role)}
               </span>
             </button>
 
@@ -141,7 +142,7 @@ export default function Navbar() {
               <div className="absolute right-0 mt-2 w-56 p-2 rounded-xl border bg-card shadow-lg">
                 <div className="border-b px-2 py-2">
                   <p className="font-medium break-all">
-                    {user?.email || "Not logged in"}
+                    {currentUser?.email || "Not logged in"}
                   </p>
                 </div>
 

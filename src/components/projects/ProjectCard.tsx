@@ -20,9 +20,10 @@ export default function ProjectCard({ projects }: ProjectCardProps) {
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  const role = useAuthStore((state) => state.role);
+  const currentUser = useAuthStore((state) => state.currentUser);
   const loading = useAuthStore((state) => state.loading);
-  const isAdmin = role === "admin";
+
+  const isAdmin = currentUser?.role === "admin";
 
   const [selectedProject, setSelectedProject] = useState<{
     id: string;

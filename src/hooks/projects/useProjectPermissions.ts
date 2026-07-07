@@ -3,16 +3,17 @@ import { Project } from "@/types/project.types";
 
 export function useProjectPermissions(project: Project) {
   const user = useAuthStore((state) => state.user);
-  const role = useAuthStore((state) => state.role);
+  const currentUser = useAuthStore((state) => state.currentUser);
 
-  const projectRole =
-    role === "admin"
-      ? "admin"
-      : project.projectManager === user?.uid
-        ? "project_manager"
-        : project.teamLeaders.includes(user?.uid ?? "")
-          ? "team_leader"
-          : "member";
+  const isAdmin = currentUser?.role === "admin";
+
+  const projectRole = isAdmin
+    ? "admin"
+    : project.projectManager === user?.uid
+      ? "project_manager"
+      : project.teamLeaders.includes(user?.uid ?? "")
+        ? "team_leader"
+        : "member";
 
   return {
     projectRole,

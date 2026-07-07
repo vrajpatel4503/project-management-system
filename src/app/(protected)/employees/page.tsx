@@ -1,4 +1,4 @@
-import EmployeeView from "@/components/employees/EmployeeView";
+import EmployeeView from "@/components/employee/EmployeeView";
 
 export const metadata = {
   title: "Employee",

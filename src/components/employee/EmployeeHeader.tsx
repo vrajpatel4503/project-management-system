@@ -26,9 +26,12 @@ import { useAuthStore } from "@/lib/store/auth.store";
 
 const EmployeeHeader = () => {
   // ---- Zustand ----
-  const role = useAuthStore((state) => state.role);
+  const currentUser = useAuthStore((state) => state.currentUser);
+
+  const isAdmin = currentUser?.role === "admin";
+
   const loading = useAuthStore((state) => state.loading);
-  const isAdmin = role === "admin";
+
   // ==================================================
   // Employee Data State
   // Stores all employees received from Firestore
@@ -155,10 +158,10 @@ const EmployeeHeader = () => {
       {/* ==================================================
           Employee Filters
           ================================================== */}
-      <div className="mb-6 animate-fade-in rounded-xl p-5">
+      <div className="mb-6 animate-fade-in rounded-xl py-2">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <InputField
-            label="Search"
+            label="Search Employee"
             value={searchQuery}
             placeholder="Search by employee name..."
             onChange={setSearchQuery}

@@ -9,9 +9,10 @@ import { useAuthStore } from "@/lib/store/auth.store";
 
 export default function AuthInitializer() {
   const setUser = useAuthStore((state) => state.setUser);
-  const setRole = useAuthStore((state) => state.setRole);
   const setLoading = useAuthStore((state) => state.setLoading);
   const clearAuth = useAuthStore((state) => state.clearAuth);
+
+  const setCurrentUser = useAuthStore((state) => state.setCurrentUser);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
@@ -21,7 +22,7 @@ export default function AuthInitializer() {
 
           const userData = await getUserData(firebaseUser.uid);
 
-          setRole(userData?.role ?? null);
+          setCurrentUser(userData);
         } else {
           clearAuth();
         }
@@ -29,13 +30,10 @@ export default function AuthInitializer() {
         console.error("Auth init error:", error);
         clearAuth();
       } finally {
-        console.log("Setting loading false");
         setLoading(false);
       }
     });
 
-    return () => unsubscribe();
-  });
-
-  return null;
+    return unsubscribe;
+  }, [setUser, setCurrentUser, setLoading, clearAuth]);
 }

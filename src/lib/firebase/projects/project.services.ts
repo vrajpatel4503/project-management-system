@@ -26,6 +26,10 @@ export const addProject = async (data: CreateProject) => {
       qa: [],
       designer: [],
 
+      totalTasks: 0,
+      inProgressTasks: 0,
+      completedTasks: 0,
+
       createdAt: new Date().toISOString(),
       updatedAt: serverTimestamp(),
     });
@@ -123,7 +127,7 @@ export const assignMembersToProject = async (
     (id) => !employeeIds.includes(id),
   );
 
-  // Add projectId to newly assigned users  
+  // Add projectId to newly assigned users
 
   for (const employeeId of addedMembers) {
     const userRef = doc(db, "users", employeeId);
@@ -192,6 +196,5 @@ export const deleteProject = async (id: string) => {
     throw error;
   }
 };
-
 
 // arrayUnion is a Firestore helper function used to add values to an array field without duplicates.

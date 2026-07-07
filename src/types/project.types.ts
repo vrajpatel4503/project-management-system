@@ -19,11 +19,12 @@ export interface CreateProject {
   dueDate: string;
 
   projectManager: string;
+  projectManagerName: string;
+
   teamLeaders: string[];
 }
 
 // ---------------- Project ----------------
-
 export interface Project extends CreateProject {
   id: string;
 
@@ -32,6 +33,10 @@ export interface Project extends CreateProject {
   mobile_developer: string[];
   qa: string[];
   designer: string[];
+
+  totalTasks: number;
+  inProgressTasks: number;
+  completedTasks: number;
 }
 
 // ---------------- Firestore ----------------

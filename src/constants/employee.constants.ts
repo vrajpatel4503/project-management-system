@@ -85,7 +85,7 @@ export const TECHNICALPOSITION_FILTER_OPTIONS = [
   ...TECHNICALPOSITION_OPTIONS,
 ] as const;
 
-export type TechincalPositionFilter =
+export type TechnicalPositionOptions =
   (typeof TECHNICALPOSITION_OPTIONS)[number]["value"];
 
 // ================= Role style =================

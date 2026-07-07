@@ -12,6 +12,7 @@ const initialForm: CreateProject = {
   progress: 0,
   dueDate: "",
   projectManager: "",
+  projectManagerName: "",
   teamLeaders: [],
 };
 
@@ -61,12 +62,23 @@ export const useProjectForm = () => {
     key: K,
     value: CreateProject[K],
   ) => {
-    setForm((prev) => ({
-      ...prev,
-      [key]: value,
-    }));
-  };
+    setForm((prev) => {
+      if (key === "projectManager") {
+        const manager = employees.find((emp) => emp.id === value);
 
+        return {
+          ...prev,
+          projectManager: value as string,
+          projectManagerName: manager?.name ?? "",
+        };
+      }
+
+      return {
+        ...prev,
+        [key]: value,
+      };
+    });
+  };
   /**
    * Toggles values inside an array field.
    *

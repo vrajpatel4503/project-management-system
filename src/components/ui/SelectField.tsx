@@ -8,6 +8,7 @@ interface SelectFieldProps {
   value: string;
   options: readonly Option[];
   onChange: (value: string) => void;
+  disabled?: boolean;
 }
 
 export default function SelectField({
@@ -15,6 +16,7 @@ export default function SelectField({
   value,
   options,
   onChange,
+  disabled,
 }: SelectFieldProps) {
   return (
     <div>
@@ -23,7 +25,10 @@ export default function SelectField({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-md border border-border bg-card px-2 py-2 text-sm outline-none focus:ring-1 focus:ring-primary"
+        disabled={disabled}
+        className="w-full rounded-md border border-border bg-card px-2 py-2 text-sm outline-none focus:ring-1 focus:ring-primary disabled:cursor-not-allowed
+    disabled:opacity-60
+    disabled:bg-muted"
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>

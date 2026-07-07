@@ -5,6 +5,9 @@ import {
   onSnapshot,
   doc,
   updateDoc,
+  query,
+  where,
+  documentId,
 } from "firebase/firestore";
 import { toast } from "sonner";
 import {
@@ -125,6 +128,27 @@ export const subscribeEmployees = (
   callback: (employees: Employee[]) => void,
 ) => {
   return onSnapshot(collection(db, "users"), (snapshot) => {
+    const employees = snapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    })) as Employee[];
+
+    callback(employees);
+  });
+};
+
+export const subscribeEmployeesByIds = (
+  ids: string[],
+  callback: (employees: Employee[]) => void,
+) => {
+  if (ids.length === 0) {
+    callback([]);
+    return () => {};
+  }
+
+  const q = query(collection(db, "users"), where(documentId(), "in", ids));
+
+  return onSnapshot(q, (snapshot) => {
     const employees = snapshot.docs.map((doc) => ({
       id: doc.id,
       ...doc.data(),
