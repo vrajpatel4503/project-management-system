@@ -21,6 +21,9 @@ import { AddNewTaskModalProps } from "@/types/task.types";
 import { useEffect, useMemo, useState } from "react";
 import { useAuthStore } from "@/lib/store/auth.store";
 import { subscribeEmployees } from "@/lib/firebase/employees/employee.services";
+import { updateProjectTaskCounts } from "@/lib/firebase/projects/project.services";
+import Button from "../ui/button";
+import { taskFormSchema } from "@/schemas/task.schema";
 
 export default function AddNewTaskModal({
   open,
@@ -95,15 +98,22 @@ export default function AddNewTaskModal({
       return;
     }
 
-    console.log(currentUser.id)
+    const result = taskFormSchema.safeParse(form);
+
+    if (!result.success) {
+      toast.error(result.error.issues[0].message);
+      return;
+    }
 
     setIsLoading(true);
 
     try {
       await addTask(form, {
-        id: currentUser.id, 
+        id: currentUser.id,
         name: currentUser.name,
       });
+
+      await updateProjectTaskCounts(result.data.projectId);
 
       toast.success("Task added successfully");
 
@@ -151,12 +161,10 @@ export default function AddNewTaskModal({
 
           {/* Form */}
           <div className="p-4 space-y-6">
-            {/* Section 1: Project Context — the overarching frame for everything below */}
             <div className="rounded-md bg-accent/30 p-3">
               <InputField label="Project" value={form.projectName} disabled />
             </div>
 
-            {/* Section 2: Task Details — what needs to be done */}
             <div className="space-y-4">
               <InputField
                 label="Task Title"
@@ -198,7 +206,6 @@ export default function AddNewTaskModal({
                 />
               </div>
 
-              {/* Assigned By: fixed/read-only, kept visible but de-emphasized */}
               <div className="">
                 <SelectField
                   label="Assigned To"
@@ -263,22 +270,19 @@ export default function AddNewTaskModal({
 
           {/* Actions */}
           <div className="mt-2 flex justify-end gap-3 border-t border-border p-4">
-            <button
+            <Button
+              variant="ghost"
               onClick={handleCancel}
               disabled={isLoading}
-              className="rounded-lg border border-border bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground transition-colors hover:bg-accent hover:text-accent-foreground disabled:cursor-not-allowed disabled:opacity-50"
+              className="border-2 border-border"
             >
               Cancel
-            </button>
+            </Button>
 
-            <button
-              onClick={handleAddSubmit}
-              disabled={isLoading}
-              className="flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm transition-all hover:opacity-90 focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-60"
-            >
+            <Button onClick={handleAddSubmit} disabled={isLoading}>
               {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
               {isLoading ? "Adding Task..." : "Add Task"}
-            </button>
+            </Button>
           </div>
         </div>
       </div>

@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 
 import { Project } from "@/types/project.types";
 import { subscribeProjectById } from "@/lib/firebase/projects/project.services";
+// import TaskDetails from "@/components/task/TaskDetails";
 import TaskDetails from "@/components/task/TaskDetails";
 
 export default function Page() {

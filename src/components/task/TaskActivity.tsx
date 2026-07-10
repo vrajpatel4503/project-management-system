@@ -27,18 +27,13 @@ export default function TaskActivity({ history }: TaskActivityProps) {
 
   return (
     <div>
-      <div className="mb-5 flex items-center gap-2">
-        <Clock3 size={18} />
-        <h3 className="text-lg font-semibold">Activity History</h3>
-      </div>
-
       <div className="space-y-4">
         {[...history]
           .sort((a, b) => b.changedAt.toMillis() - a.changedAt.toMillis())
           .map((item, index) => (
             <div
               key={index}
-              className="rounded-lg border border-border bg-muted/20 p-4"
+              className="rounded-lg border border-border bg-muted p-2"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>

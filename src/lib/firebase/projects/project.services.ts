@@ -10,6 +10,9 @@ import {
   arrayRemove,
   getDoc,
   deleteDoc,
+  query,
+  getDocs,
+  where,
 } from "firebase/firestore";
 import { CreateProject, Project } from "@/types/project.types";
 import { TechnicalPositionType } from "@/types/employee.types";
@@ -19,6 +22,8 @@ export const addProject = async (data: CreateProject) => {
   try {
     const docRef = await addDoc(collection(db, "projects"), {
       ...data,
+
+      progress: 0,
 
       frontend_developer: [],
       backend_developer: [],
@@ -195,6 +200,31 @@ export const deleteProject = async (id: string) => {
     console.error("Error deleting Project:", error);
     throw error;
   }
+};
+
+// --- update project Task Count
+export const updateProjectTaskCounts = async (projectId: string) => {
+  const q = query(collection(db, "tasks"), where("projectId", "==", projectId));
+
+  const snapshot = await getDocs(q);
+
+  const tasks = snapshot.docs.map((doc) => doc.data());
+
+  const totalTasks = tasks.length;
+
+  const completedTasks = tasks.filter(
+    (task) => task.status === "completed",
+  ).length;
+
+  const inProgressTasks = tasks.filter(
+    (task) => task.status !== "todo" && task.status !== "completed",
+  ).length;
+
+  await updateDoc(doc(db, "projects", projectId), {
+    totalTasks,
+    inProgressTasks,
+    completedTasks,
+  });
 };
 
 // arrayUnion is a Firestore helper function used to add values to an array field without duplicates.

@@ -118,6 +118,7 @@ export interface TaskTableComponentProps {
   onDelete: (task: Task) => void;
   onView: (task: Task) => void;
   onStatusChange: (task: Task, status: TaskStatus) => void | Promise<void>;
+  canDeleteTask: boolean
 }
 
 export interface AddNewTaskModalProps {

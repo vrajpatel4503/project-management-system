@@ -14,6 +14,7 @@ import {
   ProjectPriority,
   ProjectStatus,
 } from "@/constants/project.constants";
+import { projectSchema } from "@/schemas/project.schema";
 
 interface AddNewProjectModalProps {
   open: boolean;
@@ -40,8 +41,15 @@ export default function AddNewProjectModal({
 
   // -------- Handle Submit ---------
   const handleSubmit = async () => {
+    const result = projectSchema.safeParse(form);
+
+    if (!result.success) {
+      toast.error(result.error.issues[0].message);
+      return;
+    }
+
     try {
-      await addProject(form);
+      await addProject(result.data);
 
       toast.success("Project created successfully");
 
@@ -130,13 +138,13 @@ export default function AddNewProjectModal({
           {/* Progress & Due Date */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <InputField
-              label="Progress %"
+              label="Progress % (Optional)"
               type="number"
-              value={form.progress === 0 ? "" : form.progress}
+              value={form.progress?.toString() ?? ""}
               onChange={(value) =>
                 setForm({
                   ...form,
-                  progress: Number(value) || 0,
+                  progress: value === "" ? undefined : Number(value),
                 })
               }
             />

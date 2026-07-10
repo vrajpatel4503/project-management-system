@@ -14,7 +14,7 @@ export interface CreateProject {
 
   status: ProjectStatus;
   priority: ProjectPriority;
-  progress: number;
+  progress?: number
 
   dueDate: string;
 

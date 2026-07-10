@@ -13,6 +13,7 @@ export const PROJECT_PRIORITY = [
   { label: "High", value: "high" },
   { label: "Medium", value: "medium" },
   { label: "Low", value: "low" },
+  { label: "Critical", value: "critical" },
 ] as const;
 
 export type ProjectPriority = (typeof PROJECT_PRIORITY)[number]["value"];
@@ -21,6 +22,7 @@ export const severityStyles: Record<ProjectPriority, string> = {
   low: "bg-slate-100 text-slate-600",
   medium: "bg-sky-100 text-sky-700",
   high: "bg-rose-100 text-rose-600",
+  critical: "bg-rose-400 text-rose-600",
 };
 
 export const statusStyles: Record<ProjectStatus, string> = {
@@ -56,3 +58,17 @@ export const sections = [
   title: string;
   type: TechnicalPositionType;
 }>;
+
+export const PROJECT_STATUS_VALUES = [
+  "active",
+  "pending",
+  "completed",
+  "onhold",
+] as const;
+
+export const PROJECT_PRIORITY_VALUES = [
+  "low",
+  "medium",
+  "high",
+  "critical",
+] as const;

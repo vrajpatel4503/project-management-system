@@ -24,24 +24,17 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary: "bg-primary text-primary-foreground hover:opacity-90",
-
   secondary: "bg-secondary text-secondary-foreground hover:opacity-90",
-
   outline: "border border-border bg-background text-foreground hover:bg-accent",
-
-  ghost: "bg-transparent text-foreground hover:bg-accent",
-
-  destructive: "bg-destructive text-destructive-foreground hover:opacity-90",
+  ghost: "bg-transparent hover:bg-accent",
+  destructive: "bg-destructive text-destructive",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
   sm: "h-9 px-3 text-sm",
-
   md: "h-10 px-4 text-sm",
-
   lg: "h-11 px-6 text-base",
-
-  icon: "h-4 w-4 p-0",
+  icon: "h-9 w-9 p-0",
 };
 
 export default function Button({

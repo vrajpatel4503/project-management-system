@@ -101,3 +101,12 @@ export const presenceStyles: Record<PresenceColor, string> = {
   yellow: "bg-amber-400",
   gray: "bg-gray-400",
 };
+
+// ============== use in task schema ==================
+export const TECHNICAL_POSITION_VALUES = [
+  "frontend_developer",
+  "backend_developer",
+  "mobile_developer",
+  "qa",
+  "designer",
+] as const;

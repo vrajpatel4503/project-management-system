@@ -81,7 +81,10 @@ export const statusStyle = (status: TaskStatus) => {
 
 // ------- Priority Style --------
 export const priorityStyle = (priority: string) => {
-  switch (priority) {
+  switch (priority.toLowerCase()) {
+    case "critical":
+      return "bg-red-600/20 text-red-700 dark:text-red-400 border border-red-600/30";
+
     case "high":
       return "bg-destructive/20 text-destructive";
 
@@ -141,4 +144,38 @@ export const TABLE_HEADERS = [
   "DUE DATE",
 ];
 
+// --- excel options ---
+export const EXCEL_OPTIONS = [
+  {
+    label: "Import Excel",
+    value: "import_excel",
+  },
+  {
+    label: "Download All Tasks",
+    value: "download_tasks",
+  },
+  {
+    label: "Download Template",
+    value: "download_template",
+  },
+];
 
+// ------------- use in task schemas --------------
+export const TASK_STATUS_VALUES = [
+  "todo",
+  "in_progress",
+  "code_review",
+  "changes_requested",
+  "ready_for_qa",
+  "qa_testing",
+  "qa_failed",
+  "qa_passed",
+  "completed",
+] as const;
+
+export const TASK_PRIORITY_VALUES = [
+  "low",
+  "medium",
+  "high",
+  "critical",
+] as const;
