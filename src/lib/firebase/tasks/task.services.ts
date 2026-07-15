@@ -4,6 +4,8 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDoc,
+  getDocs,
   onSnapshot,
   orderBy,
   query,
@@ -142,4 +144,23 @@ export const deleteTask = async (id: string) => {
     console.error("Error deleting task:", error);
     throw error;
   }
+};
+
+// ==================================================
+// Get All Tasks for a functionality download all task
+// ==================================================
+
+export const getTasksByProject = async (projectId: string) => {
+  const q = query(
+    collection(db, "tasks"),
+    where("projectId", "==", projectId),
+    orderBy("createdAt", "desc"),
+  );
+
+  const snapshot = await getDocs(q);
+
+  return snapshot.docs.map((doc) => ({
+    id: doc.id,
+    ...doc.data(),
+  })) as Task[];
 };

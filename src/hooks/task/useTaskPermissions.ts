@@ -7,17 +7,21 @@ interface UseTaskPermissionsReturn {
 
   canViewAllTasks: boolean;
   canManageTasks: boolean;
-  canDeleteTask: boolean
+  canDeleteTask: boolean;
+  canEditTaskStatus: boolean;
 }
 
 export const useTaskPermissions = (
   currentUser: Employee | null,
+  assignedTo?: string,
 ): UseTaskPermissionsReturn => {
   const isAdmin = currentUser?.role === "admin";
 
   const isProjectManager = currentUser?.employeeType === "project_manager";
 
   const isTeamLeader = currentUser?.employeeType === "team_leader";
+
+  const canEditTaskStatus = currentUser?.id === assignedTo;
 
   return {
     isAdmin,
@@ -31,6 +35,8 @@ export const useTaskPermissions = (
     canManageTasks: isAdmin || isProjectManager || isTeamLeader,
 
     // only admin and project manager
-    canDeleteTask: isAdmin || isProjectManager
+    canDeleteTask: isAdmin || isProjectManager,
+
+    canEditTaskStatus,
   };
 };

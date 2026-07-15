@@ -14,7 +14,7 @@ import {
 } from "@/constants/task.constants";
 
 import { capitalize, formatLabel } from "@/utils/format";
-import { TaskTableComponentProps } from "@/types/task.types";
+import { TaskTableProps } from "@/types/task.types";
 
 export default function TaskTable({
   tasks,
@@ -24,7 +24,8 @@ export default function TaskTable({
   onView,
   onStatusChange,
   canDeleteTask,
-}: TaskTableComponentProps) {
+  canManageTasks,
+}: TaskTableProps) {
   if (!tasks.length) {
     return (
       <div className="rounded-xl border border-border bg-card py-14 text-center">
@@ -122,17 +123,19 @@ export default function TaskTable({
                   {/* Actions */}
                   <td className="px-2 py-4">
                     <div className="flex items-center justify-end gap-4">
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onEdit(task);
-                        }}
-                        className="bg-primary/10 text-primary"
-                      >
-                        <Pencil className="h-4 w-4" />
-                      </Button>
+                      {canManageTasks && (
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onEdit(task);
+                          }}
+                          className="bg-primary/10 text-primary"
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </Button>
+                      )}
 
                       {canDeleteTask && (
                         <Button

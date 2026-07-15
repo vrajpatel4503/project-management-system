@@ -79,8 +79,8 @@ export default function TaskFilterBar({
         </div>
 
         {/* Right: View Toggle */}
-        <div className="flex justify-end">
-          <div className="inline-flex rounded-lg border border-border bg-background p-1">
+        <div className="flex justify ">
+          <div className="inline-flex rounded-lg border border-border bg-background p-1 gap-1">
             <button
               onClick={() => onViewChange("table")}
               className={`rounded-md px-4 py-2 text-sm font-medium transition ${

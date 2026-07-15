@@ -98,11 +98,11 @@ export default function Navbar() {
         {/* RIGHT SIDE */}
         <div className="flex items-center gap-2">
           {/* ROLE */}
-          {currentUser?.role && (
+          {/* {currentUser?.role && (
             <div className="flex px-3 py-1 rounded-3xl items-center justify-center bg-primary text-primary-foreground text-sm font-semibold">
               {capitalize(currentUser.role)}
             </div>
-          )}
+          )} */}
           {/* THEME BUTTON */}
           <button
             // onClick={toggleTheme}

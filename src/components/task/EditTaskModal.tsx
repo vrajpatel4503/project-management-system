@@ -20,6 +20,8 @@ import { EditTaskModalProps } from "@/types/task.types";
 import { useEffect, useMemo, useState } from "react";
 import { subscribeEmployees } from "@/lib/firebase/employees/employee.services";
 import { updateTask } from "@/lib/firebase/tasks/task.services";
+import { useTaskPermissions } from "@/hooks/task/useTaskPermissions";
+import { useAuthStore } from "@/lib/store/auth.store";
 
 export default function EditTaskModal({
   open,
@@ -27,8 +29,14 @@ export default function EditTaskModal({
   project,
   task,
 }: EditTaskModalProps) {
+  const currentUser = useAuthStore((state) => state.currentUser);
   const { form, setForm, setSingle, resetForm, isLoading, setIsLoading } =
     useTaskForm();
+
+  const { canEditTaskStatus } = useTaskPermissions(
+    currentUser,
+    task?.assignedTo,
+  );
 
   const [employees, setEmployees] = useState<Employee[]>([]);
 
@@ -232,6 +240,7 @@ export default function EditTaskModal({
                   label="Status"
                   value={form.status}
                   options={TASK_STATUS}
+                  disabled={!canEditTaskStatus}
                   onChange={(value) => setSingle("status", value as TaskStatus)}
                 />
               </div>

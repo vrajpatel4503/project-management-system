@@ -1,13 +1,13 @@
 import { Plus } from "lucide-react";
 
 import Button from "../ui/button";
-import ExcelActionsDropdown from "./ExcelActionsDropdown";
+import ExcelActionsDropdown from "./excel/ExcelActionsDropdown";
 
 interface TaskDetailsHeaderProps {
   taskCount: number;
   canManageTasks: boolean;
   onImport: () => void;
-  onDownloadTasks: () => void;
+  onDownloadExcel: () => void;
   onDownloadTemplate: () => void;
   onAddTask: () => void;
 }
@@ -16,14 +16,16 @@ export default function TaskDetailsHeader({
   taskCount,
   canManageTasks,
   onImport,
-  onDownloadTasks,
+  onDownloadExcel,
   onDownloadTemplate,
   onAddTask,
 }: TaskDetailsHeaderProps) {
   return (
     <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-foreground">Tasks</h1>
+        <h1 className="text-3xl font-bold tracking-tight text-foreground">
+          Tasks
+        </h1>
 
         <p className="mt-2 text-sm text-muted-foreground">
           {taskCount} tasks in this project
@@ -31,10 +33,10 @@ export default function TaskDetailsHeader({
       </div>
 
       {canManageTasks && (
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
           <ExcelActionsDropdown
             onImport={onImport}
-            onDownloadTasks={onDownloadTasks}
+            onDownloadTasks={onDownloadExcel}
             onDownloadTemplate={onDownloadTemplate}
           />
 

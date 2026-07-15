@@ -19,6 +19,9 @@ import TaskFilterBar from "./TaskFilterBar";
 import TaskModalsManager from "./TaskModalsManager";
 import TaskTable from "./TaskTable";
 import KanbanBoard from "./kanban/KanbanBoard";
+import { getTasksByProject } from "@/lib/firebase/tasks/task.services";
+import { exportTasksToExcel } from "@/utils/excel/exportTasksToExcel";
+import { exportTaskTemplateToExcel } from "@/utils/excel/DownloadTaskTemplate";
 
 export default function TaskDetails({ project }: TaskDetailsProps) {
   const currentUser = useAuthStore((state) => state.currentUser);
@@ -68,6 +71,18 @@ export default function TaskDetails({ project }: TaskDetailsProps) {
 
   const excelActions = useExcelActions();
 
+  // --- handle all download task excel
+  const handleDownloadExcel = async () => {
+    const tasks = await getTasksByProject(project.id);
+
+    exportTasksToExcel(tasks, project.projectName);
+  };
+
+  // --- handle download template excel ---
+  const handleDownloadTemplate = async () => {
+    await exportTaskTemplateToExcel();
+  };
+
   if (loading) return null;
 
   return (
@@ -76,8 +91,8 @@ export default function TaskDetails({ project }: TaskDetailsProps) {
         taskCount={filteredTasks.length}
         canManageTasks={canManageTasks}
         onImport={excelActions.handleImportExcel}
-        onDownloadTasks={excelActions.handleDownloadTasks}
-        onDownloadTemplate={excelActions.handleDownloadTemplate}
+        onDownloadExcel={handleDownloadExcel}
+        onDownloadTemplate={handleDownloadTemplate}
         onAddTask={openAdd}
       />
 
@@ -106,6 +121,7 @@ export default function TaskDetails({ project }: TaskDetailsProps) {
             }
             currentUser={currentUser}
             canDeleteTask={canDeleteTask}
+            canManageTasks={canManageTasks}
           />
         ) : (
           <KanbanBoard

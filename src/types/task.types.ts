@@ -111,14 +111,15 @@ export interface TaskCardProps {
   onView: (task: Task) => void;
 }
 
-export interface TaskTableComponentProps {
+export interface TaskTableProps {
   tasks: Task[];
   currentUser: Employee | null;
   onEdit: (task: Task) => void;
   onDelete: (task: Task) => void;
   onView: (task: Task) => void;
   onStatusChange: (task: Task, status: TaskStatus) => void | Promise<void>;
-  canDeleteTask: boolean
+  canDeleteTask: boolean;
+  canManageTasks: boolean;
 }
 
 export interface AddNewTaskModalProps {

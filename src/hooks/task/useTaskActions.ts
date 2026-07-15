@@ -5,7 +5,10 @@ import { Task } from "@/types/task.types";
 import { TaskStatus } from "@/constants/task.constants";
 import { ALLOWED_STATUS_TRANSITIONS } from "@/constants/taskWorkflow";
 import { formatLabel } from "@/utils/format";
-import { deleteTask, updateTaskStatus } from "@/lib/firebase/tasks/task.services";
+import {
+  deleteTask,
+  updateTaskStatus,
+} from "@/lib/firebase/tasks/task.services";
 import { updateProjectTaskCounts } from "@/lib/firebase/projects/project.services";
 
 interface CurrentUserLike {
@@ -24,7 +27,11 @@ interface UseTaskActionsParams {
  * optimistic update + rollback) and delete confirmation. Kept separate
  * from useTaskData so the subscription hook stays a pure data source.
  */
-export function useTaskActions({ tasks, setTasks, currentUser }: UseTaskActionsParams) {
+export function useTaskActions({
+  tasks,
+  setTasks,
+  currentUser,
+}: UseTaskActionsParams) {
   const [isDeleting, setIsDeleting] = useState(false);
 
   const changeTaskStatus = async (task: Task, newStatus: TaskStatus) => {
@@ -61,13 +68,16 @@ export function useTaskActions({ tasks, setTasks, currentUser }: UseTaskActionsP
     }
   };
 
-  const confirmDeleteTask = async (task: Task | null, onSuccess: () => void) => {
+  const confirmDeleteTask = async (
+    task: Task | null,
+    onSuccess: () => void,
+  ) => {
     if (!task) return;
 
     try {
       setIsDeleting(true);
-
       await deleteTask(task.id);
+
       await updateProjectTaskCounts(task.projectId);
 
       toast.success("Task deleted successfully");
